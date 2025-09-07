@@ -1,0 +1,60 @@
+<p-toast position="top-center"></p-toast>
+<p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+<section class="mt-4 mb-2">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1> Almacenes </h1>
+       
+    </div>
+    <div>
+        <h2><small>Lista de Almacenes</small></h2>
+        <p-table
+            #almacenTable
+            [value]="crudService.almacens"
+            [paginator]="true" 
+            [rows]="5" 
+            [globalFilterFields]="['nombre']"
+            [showCurrentPageReport]="true"
+            currentPageReportTemplate="Motrando {first} al {last} de {totalRecords} almacenes"
+            [rowsPerPageOptions]="[5,10, 25, 50]">
+            <ng-template pTemplate="caption">
+                <div class="flex">
+                    <button pButton label="Borrar" class="p-button-outlined me-3" icon="pi pi-filter-slash" (click)="clear(almacenTable)"></button>
+                    <span class="p-input-icon-right ">
+                        <i class="pi pi-search"></i>
+                        <input #buscador placeholder="Ingrese una palabra..."  (input)="globalFilter($event, almacenTable)" pInputText  class="form-control fs-14px py-2">
+                    </span>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th id="ep_id" style="width:3%">Id</th>
+                    <th id="ep_nombre" style="width:60%">Nombre </th>
+                    <th *ngIf="rolUsr!='operador'" id="acciones" style="width:60%">Acciones </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-almacen>
+                <tr>
+                    <td style="width:3%">{{ almacen.idalmacen }}</td>
+                    <td style="width:3%">{{ almacen.nombre }}</td>
+                    <td *ngIf="rolUsr!='operador'" style="width:5%">
+                        <div >
+                            <p-menu 
+                                #menu 
+                                [appendTo]="almacenTable"
+                                [model]="crudService.actions" 
+                                [popup]="true">
+                            </p-menu>
+                            <p-button
+                            pTooltip="Acciones" 
+                            tooltipPosition="top"
+                            styleClass="z-index-3 p-button-secondary p-button-text d-inline-flex justify-content-center align-items-center text-center"
+                            (click)="crudService.setalmacenSelected(almacen); menu.toggle($event);" >
+                            <i class="pi pi-ellipsis-v text-gray-600"></i>
+                        </p-button>                            
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</section>

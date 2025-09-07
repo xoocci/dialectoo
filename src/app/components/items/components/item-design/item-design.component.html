@@ -1,0 +1,172 @@
+<p-toast position="top-center"></p-toast>
+<p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+<section class="mt-4 mb-2"  >
+    <div>
+        <h2>{{'Devolucion'}}</h2>
+    </div>
+    <div class="row justify-content-center align-items-center my-3 autocomplete-container">
+        <div class="col-12">
+            <span class="p-input-icon-right w-100">
+                <p-autoComplete 
+                    #autocompleteEmployee
+                    class="z-autocomplete"
+                    [placeholder]="'Buscar empleado'"
+                    [suggestions]="filteredEmployees" 
+                    [showEmptyMessage]="true"
+                    [showClear]="true"
+                    [emptyMessage]="'Empleado no encontrado'"
+                    (completeMethod)="searchEmployees($event, autocompleteEmployee)" 
+                    (onSelect)="setEmployeeSelected($event)"
+                    field="employee"
+                    [autofocus]="true">
+                    <ng-template let-employee pTemplate="item">
+                        <div>{{employee.rfc }} - {{employee?.nombre }} {{employee?.apellido_p}} {{employee?.apellido_m}}</div>
+                    </ng-template>
+                </p-autoComplete>
+            </span>
+        </div>
+    </div>
+    <ng-container *ngIf="employeeSelected" id="miSection">
+        <div>
+            <h3> 
+            <strong>Nombre del empleado: </strong> 
+            {{
+                employeeSelected?.nombre 
+            }}  
+            </h3>
+        </div>
+        <div>
+                 <p-table #employeeTable [value]="articulosasigandosa! | orderByType" [paginator]="true" [rows]="5"
+                    [showCurrentPageReport]="true"
+                    currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} artículos"
+                    [rowsPerPageOptions]="[5, 10, 25, 50]">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <!--<th id="art_id" style="width:3%">Id</th>-->
+                            <th id="art_name" style="width:10%">Id articulo</th>
+                            <th id="art_name" style="width:10%">Artículo</th>
+                            <th id="art_inventario" style="width:30%">No. Inventario</th>
+                            <th id="art_serie" style="width:10%">No. Serie</th>
+                            <th id="art_stock" style="width:17%">Fecha</th>
+                            <!--<th id="art_stock" style="width:17%">Hora</th>-->
+                            <th id="art_stock" style="width:15%">Asignado Por</th>
+                            <th id="art_stock" style="width:15%">Tipo</th>
+                            <th id="art_acciones" style="width:5%">Devolver</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-articulo>
+                        <tr [ngStyle]="getRowStyle(articulo)" class="table-row">
+                            <!--<td style="width:3%">{{ articulo.articulo.idarticulo }}</td>-->
+                            <td style="width:10%">{{ articulo.idarticulo }}</td>
+                            <td style="width:10%">{{ articulo.nombre_articulo }}</td>
+                            <td style="width:30%">{{ articulo.identificador_articulo}}</td>
+                            <td style="width:10%">{{ articulo.numero_serie || 'N/A' }}</td>
+                            <td style="width:10%">{{ articulo.fecha }}</td>
+                            <!--<td style="width:17%">{{ articulo.hora !== '00:00:00' ? articulo.hora : 'N/A' }}</td>-->
+                            <td style="width:15%">{{ articulo.nombre_completo_responsable }}</td>
+                            <td style="width:15%"> {{ articulo.tipo }} </td>
+                            <td style="width:5%">
+                                <div>
+                                    <p-button pTooltip="Registrar devolución" tooltipPosition="top"
+                                        styleClass="z-button-action p-button-secondary p-button-text d-inline-flex justify-content-center align-items-center text-center"
+                                        (click)="setDevSelected(articulo); showModal2 = true; ">
+                                        <i class="pi pi-replay text-gray-600"></i>
+                                    </p-button>
+                                    <p-button *ngIf="articulo.tipo == 'Préstamo'" pTooltip="Ver detalles" tooltipPosition="top"
+                                        styleClass="z-button-action p-button-secondary p-button-text d-inline-flex justify-content-center align-items-center text-center"
+                                        (click)="verdetallesPrestamo(articulo); showModal = true;">
+                                        <i class="pi pi-eye text-gray-600"></i>
+                                    </p-button>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+
+    </div>
+    </ng-container>
+</section>
+<p-dialog header="{{ devSelected?.nombre_articulo }}" [(visible)]="showModal" [modal]="true" [responsive]="true" class="custom-dialog">
+    <div class="table-container">
+      <table class="details-table">
+        <tr>
+          <th colspan="2" class="header-cell">Detalles del préstamo</th>
+        </tr>
+        <tr>
+          <td class="label-cell">Prestamo realizado a las:</td>
+          <td>{{ devSelected?.hora }}</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Aula:</td>
+          <td>{{ devSelected?.aula }}</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Materia:</td>
+          <td>{{ devSelected?.materia }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Docente:</td>
+            <td>{{ devSelected?.nombre_completo_docente }}</td>
+          </tr>
+        <tr>
+          <td class="label-cell">Observaciones:</td>
+          <td>{{ devSelected?.observaciones }}</td>
+        </tr>
+        
+        <!-- Agrega más detalles según sea necesario -->
+      </table>
+    </div>
+  </p-dialog>
+
+  <p-dialog header="{{ devSelected?.nombre_articulo }}" [(visible)]="showModal2" [modal]="true" [responsive]="true" class="custom-dialog">
+    <div class="table-container">
+        <div class="col-12 form-group mt-3 fs-14px">
+            <label for="idalmacen" class="mb-2">Seleccione el almacen donde se guardara el articulo</label>
+            <select id="idalmacen" class="form-control" (change)="Actalmacen($event)">
+                <option value="selecionar">Seleccione un almacen</option>
+                <option *ngFor="let almacen of almacenes" [value]="almacen.idalmacen">{{ almacen.nombre_almacen }}</option>
+            </select>
+        </div>
+    </div>
+    <div class="col-12 mt-3">
+        <button type="button" class="btn btn-primary" (click)="onRegDev()">Guardar</button>
+    </div>
+</p-dialog>
+
+  
+  
+<style>
+  .custom-dialog {
+  width: 400px;
+}
+
+.table-container {
+  border: 2px solid rgba(37, 143, 241, 0.329); /* Cambia el color del borde a azul claro opaco */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.details-table {
+  width: 100%;
+}
+
+.header-cell {
+  background-color: rgba(37, 143, 241, 0.329); /* Cambia el color de fondo a azul claro opaco */
+  text-align: left;
+  padding: 8px;
+}
+
+.label-cell {
+  width: 40%;
+  background-color: #f8f8f8;
+  text-align: right;
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+.data-cell {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+</style>

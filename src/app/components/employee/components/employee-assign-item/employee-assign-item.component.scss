@@ -1,0 +1,30 @@
+.z-autocomplete-search-icon {
+    z-index: 1;
+    height: 15px;
+    width: 15px;
+    margin-right: 0.75rem;
+    color: green !important;
+}
+
+.z-autocomplete {
+    width: 100%;
+    display: inline-grid;
+}
+
+.z-autocomplete .p-inputtext {
+    border-radius: 5px !important;
+    padding-left: 11px;
+    width: 100%;
+}
+
+.z-inputNumber {
+    width: 100%;
+
+    .p-inputnumber {
+        width: 100%;
+
+        .p-inputtext {
+            width: 100%;
+        }
+    }
+}

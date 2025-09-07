@@ -1,0 +1,99 @@
+<div class="table-container">
+    <h2>{{ item.nombre }}</h2>
+    <h2>Stock Actual:{{ item.stock }}</h2>
+    <!-- Información de almacenes -->
+    <div *ngIf="item.almacenamiento && item.almacenamiento.length > 0">
+        <p>Este artículo está almacenado en:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Almacén</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let almacen of item.almacenamiento; let i = index">
+                    <td>{{ item.almacenamiento[i]?.nombre_almacen }}</td>
+                    <td>{{ item.almacenamiento[i]?.cantidad_en_almacen }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="!item.almacenamiento || item.almacenamiento.length === 0">
+        <p style="color: red; font-size: 20px;">
+            El artículo se encuentra dado de alta, pero no está asociado a ningún almacén.
+            Para poder realizar operaciones con este artículo (Asignaciones o préstamos), 
+            se debe asociar a un almacén. Diríjase a Inventario > Almacenar artículo.Para asociar el articulo a un almacen
+        </p>
+    </div>
+  
+    <br>
+    <br>
+    <!-- Información de números de inventario y serie -->
+    <div *ngIf="item.idarticulo.includes('SCEQ') && item.identificadoresUnicos && item.identificadoresUnicos.length > 0">
+        <p>Números de inventario y de serie:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Identificador</th>
+                    <th>Número de serie</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let identificador of item.identificadoresUnicos; let i = index"
+                    [ngClass]="{'disponible': item.identificadoresUnicos[i]?.estado === 'Disponible', 'no-disponible': item.identificadoresUnicos[i]?.estado === 'No disponible'}">
+                    <td>{{ item.identificadoresUnicos[i]?.noinventario }}</td>
+                    <td>{{ item.identificadoresUnicos[i]?.numero_serie }}</td>
+                    <td>{{ item.identificadoresUnicos[i]?.estado }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf=" item.idarticulo.includes('SCAF') && item.identificadoresUnicos && item.identificadoresUnicos.length > 0">
+        <p>Números de inventario y de serie:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Identificador</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let identificador of item.identificadoresUnicos; let i = index"
+                    [ngClass]="{'disponible': item.identificadoresUnicos[i]?.estado === 'Disponible', 'no-disponible': item.identificadoresUnicos[i]?.estado === 'No disponible'}">
+                    <td>{{ item.identificadoresUnicos[i]?.noinventario }}</td>
+                    <td>{{ item.identificadoresUnicos[i]?.estado }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+  </div>
+
+  <style>
+    /* Estilo de tabla */
+    .table-container {
+      margin-top: 20px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    table th,
+    table td {
+      border: 1px solid #dddddd;
+      text-align: left;
+      padding: 8px;
+    }
+    
+    /* Colores según el estado */
+    .disponible {
+      background-color: #a3e9a4; /* Verde si está disponible */
+    }
+    
+    .no-disponible {
+      background-color: #ffb3b3; /* Rojo si no está disponible */
+    }
+    </style>  

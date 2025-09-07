@@ -1,0 +1,42 @@
+<form [formGroup]="form" (ngSubmit)="onUpdate()">
+    <div class="col-12 form-group fs-14px" style="display: none;">
+        <label for="idalmacen" class="mb-2">ID</label>
+        <input 
+            id="idalmacen"
+            pInputText
+            type="text" 
+            class="form-control o-bg-gray-50 fs-14px py-2" 
+            formControlName="idalmacen"
+            [placeholder]="'Nombre'">
+    
+    </div>
+
+    <div class="col-12 form-group fs-14px">
+        <label for="nombre" class="mb-2">Nombre<span style="color:red">*</span></label>
+        <input 
+            id="nombre"
+            pInputText
+            type="text" 
+            class="form-control o-bg-gray-50 fs-14px py-2" 
+            formControlName="nombre"
+            [placeholder]="'Nombre'">
+        <div class="m-0 p-0" *ngIf="form.get('nombre')?.hasError('required') && form.get('nombre')?.touched">
+            <span class="fs-12px text-red-500">El campo es requerido</span>
+        </div>
+        <div *ngIf="form.get('nombre')?.hasError('minlength') && form.get('nombre')?.touched">
+            <p class="text-red-500">Debe tener al menos 2 caracteres.</p>
+        </div>
+        <div *ngIf="form.get('nombre')?.hasError('maxlength') && form.get('nombre')?.touched">
+          <p class="text-red-500">No debe superar los 20 caracteres.</p>
+        </div>
+        <div class="m-0 p-0" *ngIf="form.get('nombre')?.hasError('pattern') && form.get('nombre')?.touched">
+            <span class="fs-12px text-red-500">Solo se permiten letras</span>
+        </div>
+    </div>
+  
+
+    <span style="color:red">*Campos obligatorios</span>
+    <div class="w-100 d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary mt-4"> Registrar </button>
+    </div>
+</form>

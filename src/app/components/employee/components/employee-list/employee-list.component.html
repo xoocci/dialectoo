@@ -1,0 +1,65 @@
+<p-toast position="top-center"></p-toast>
+<p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+<section class="mt-4 mb-2">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1> Empleados </h1>
+    </div>
+    <div>
+        <h2><small>Lista de usuarios</small></h2>
+        <p-table
+            #employeeTable
+            [value]="crudService.responsables"
+            [paginator]="true" 
+            [rows]="5" 
+            [globalFilterFields]="['email','nombre','apellido_p','apellido_m']"
+            [showCurrentPageReport]="true"
+            currentPageReportTemplate="Motrando {first} al {last} de {totalRecords} empleados"
+            [rowsPerPageOptions]="[5,10, 25, 50]">
+            <ng-template pTemplate="caption">
+                <div class="flex">
+                    <button pButton label="Borrar" class="p-button-outlined me-3" icon="pi pi-filter-slash" (click)="clear(employeeTable)"></button>
+                    <span class="p-input-icon-right ">
+                        <i class="pi pi-search"></i>
+                        <input #buscador placeholder="Ingrese una palabra..."  (input)="globalFilter($event, employeeTable)" pInputText  class="form-control fs-14px py-2">
+                    </span>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th id="ep_id" style="width:3%">RFC</th>
+                    <th id="ep_nombre" style="width:60%">Nombre completo</th>                    
+                    <th id="ep_email" style="width:15%">Email</th>
+                    <th id="ep_telefono" style="width:15%">Telefono</th>
+                    <th id="ep_rfc" style="width:60%">Puesto</th>
+                   <!--- <th id="ep_acciones" style="width:5%">Accion</th>-->
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-employee>
+                <tr>
+                    <td style="width:3%">{{ employee.rfc }}</td>
+                    <td style="width:60%">{{ employee?.nombre_completo_empleado}}</td>
+                    <td style="width:15%">{{ employee?.email }}</td>
+                    <td style="width:15%">{{ employee.telefono }}</td>
+                    <td style="width:15%">{{ employee.puesto }}</td>
+                    <td *ngIf="rolUsr==='administrador'" style="width:5%">
+                        <div  >
+                            <p-menu 
+                                #menu 
+                                [appendTo]="employeeTable"
+                                [model]="crudService.actions" 
+                                [popup]="true">
+                            </p-menu>
+                          <!---  <p-button
+                            pTooltip="Acciones" 
+                            tooltipPosition="top"
+                            styleClass="z-index-3 p-button-secondary p-button-text d-inline-flex justify-content-center align-items-center text-center"
+                            (click)="crudService.setEmployeeSelected(employee); menu.toggle($event);" >
+                            <i class="pi pi-ellipsis-v text-gray-600"></i>
+                          </p-button>  -->                          
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</section>

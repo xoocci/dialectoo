@@ -1,0 +1,20 @@
+<p-toast position="top-center"></p-toast>
+<section class="mt-4 mb-2">
+    
+    <div>
+       
+        <ng-container *ngIf="reportService.activeItem == 0">
+            <app-report-entries-table></app-report-entries-table>
+        </ng-container>
+        <ng-container *ngIf="reportService.activeItem == 1">
+            <app-report-exits-table></app-report-exits-table>
+        </ng-container>
+        <ng-container *ngIf="reportService.activeItem == 3">
+            <app-report-asignacion-table></app-report-asignacion-table>
+        </ng-container>
+        <ng-container *ngIf="reportService.activeItem == 2">
+            <app-report-assignee-table></app-report-assignee-table>
+        </ng-container>
+    </div>
+</section>
+

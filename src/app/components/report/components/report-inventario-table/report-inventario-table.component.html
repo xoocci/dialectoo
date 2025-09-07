@@ -1,0 +1,125 @@
+
+<div class="d-flex justify-content-between align-Items-center">
+    <h1> Reporte inventario </h1>
+</div>
+
+<div class="custom-calendar-container">
+    <div class="p-field">
+        <select id="idalmacen" class="form-control" (change)="loadInventario()"  [(ngModel)]="nombrealmacen">
+            <option value="">Seleccione un almacen</option>
+            <option *ngFor="let almacen of almacenes" [value]="almacen.nombre">{{ almacen.nombre }}</option>
+        </select>
+    </div>
+</div>
+<div class="row justify-content-center align-items-center my-3 autocomplete-container">
+    <div class="col-12 d-flex align-items-center">
+        <span class="p-input-icon-right w-100">
+            <p-autoComplete class="z-autocomplete"
+                [placeholder]="'Buscar artículo'"
+                [suggestions]="filteredItems" 
+                [showEmptyMessage]="true"
+                [emptyMessage]="'Artículo no encontrado'"
+                (completeMethod)="searchItems($event)" 
+                (onSelect)="onSelectItem($event);"
+                field="article"
+                [autofocus]="true"
+                [disabled]="!fechaInicio || !fechaFin || !nombrealmacen ">
+                <ng-template let-item pTemplate="item">
+                    <div>{{item.idarticulo }} - {{item.nombre }}</div>
+                </ng-template>
+            </p-autoComplete>
+        </span>
+        <button *ngIf="itemSelected" class="btn btn-warning ml-2" (click)="clearItem()">Limpiar filtro</button>
+    </div>
+    
+    <ng-container *ngIf="itemSelected" id="miSection">
+        <div>
+            <h3> 
+            <strong>Articulo: </strong> 
+            {{
+                itemSelected?.nombre 
+            }}  
+            </h3>
+        </div>
+    </ng-container>
+</div>
+
+
+<br>
+<p-tabView [activeIndex]="reportService.activeItem">
+    <div class="flex">
+        <button 
+            type="button" 
+            pButton 
+            pRipple 
+            icon="pi pi-file-pdf" 
+            (click)="exportExcel()"
+            class="p-button-pdf z-export-button" 
+            pTooltip="Descargar reporte de {{reportService.menu[reportService.activeItem].label}}" 
+            label="{{reportService.menu[reportService.activeItem].label}}"
+            tooltipPosition="bottom"
+            [disabled]="!fechaInicio || !fechaFin">
+        </button>
+    </div>
+</p-tabView>
+
+<p-table #itemTable [value]="reportService.inventario "
+    [paginator]="true" [rows]="5" [showCurrentPageReport]="true"
+    currentPageReportTemplate="Motrando {first} al {last} de {totalRecords} {{'Artículos'}}"
+    [rowsPerPageOptions]="[5,10, 25, 50]">
+    <ng-template pTemplate="header">
+        <tr>
+            <th id="ep_id" style="width:3%">Id articulo</th>
+            <th id="ep_nombre" style="width:30%">Artículo</th>
+            <th id="ep_articulo" style="width:20%">Cantidad</th>
+            <th id="ep_almacen" style="width:10%">Almacen</th>
+            <th id="ep_stockalmacen" style="width:10%">Cant. en almacen</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-item>
+        <tr>
+            <td style="width:3%">{{ item.idarticulo }}</td>
+            <td style="width:30%">{{ item.nombre }}</td>
+            <td style="width:20%">{{ item.stock }}</td>
+            <td style="width:20%">{{  item.nombre_almacen}}</td>
+            <td style="width:10%">{{ item.cantidad_en_almacen}}</td>
+
+        </tr>
+    </ng-template>
+</p-table>
+<style>
+    .custom-calendar-container {
+    display: flex;
+}
+
+.custom-calendar-container .p-field {
+    margin-right: 20px; /* Ajusta el margen derecho según sea necesario */
+}
+
+.custom-calendar-container .p-field label {
+    margin-right: 10px; /* Ajusta el margen derecho del texto del label según sea necesario */
+}
+
+.font-large {
+    font-size: 18px; /* Cambia el tamaño de fuente según sea necesario */
+}
+.p-button-pdf {
+    background-color: #8B0000; /* Rojo vino */
+    border-color: #8B0000; /* Rojo vino */
+    color: white; /* Color del texto */
+}
+
+.p-button-pdf .pi {
+    color: white; /* Color del icono */
+}
+
+.p-button-pdf:not(.p-button-icon-only) .pi {
+    margin-right: .5rem;
+}
+
+.z-export-button {
+    font-size: 1rem;
+    padding: .5rem 1rem;
+}
+
+</style>

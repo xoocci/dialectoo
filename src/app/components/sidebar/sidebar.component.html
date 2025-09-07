@@ -1,0 +1,64 @@
+<aside class="sidebar-aside position-fixed ">
+    <div class="menu">
+        <div class="header my-3">
+            <div class="d-flex justify-content-center align-items-center">
+                <div class="bg-marron-400 rounded-circle w-5 h-5 mb-2 text-center">
+                    <strong
+                        class="h-100 fs-24px text-marron-500 d-flex justify-content-center align-items-center">{{initials}}</strong>
+                </div>
+            </div>
+            <div class="d-grid justify-content-center mb-3">
+                <strong class="text-center">{{name}}</strong>
+                <small>{{email}}</small>
+            </div>
+            <div class="w-100 bg-gray-300 h-1"></div>
+        </div>
+        <div class="body  menu-scroll">
+            <p-menubar class="z-menu text-marron-700" [model]="items" ></p-menubar>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="d-flex align-items-center px-2 m-4 gap-2">
+            <i class="pi pi-sign-out"></i>
+            <a class="text-decoration-none text-marron-700 fs-14px"  (click)="logout()" >{{'Cerrar sesión'}}</a>
+        </div>
+    </div>
+</aside>
+<style>
+    .menu-scroll {
+  overflow-x: auto;
+}
+
+/* Estilo para scrollbar en navegadores webkit (Chrome, Safari) */
+::-webkit-scrollbar {
+  width: 6px; /* Ancho del scrollbar */
+}
+
+/* Estilo para scrollbar en navegadores webkit (Chrome, Safari) */
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2); /* Color del scrollbar */
+  border-radius: 3px; /* Radio de borde del scrollbar */
+}
+
+/* Estilo para scrollbar en navegadores Firefox */
+/* Puede variar según la versión del navegador */
+/* A partir de Firefox 64+ */
+* {
+  scrollbar-width: thin; /* Ancho del scrollbar */
+  scrollbar-color: rgba(192, 189, 189, 0.557) rgba(0, 0, 0, 0); /* Color del scrollbar */
+}
+.z-menu {
+  position: relative;
+}
+
+/* Ajusta la posición de las opciones desplegables del menú */
+.p-submenu-list {
+  position: absolute;
+  z-index: 1000; /* Ajusta el z-index para asegurar que las opciones desplegables estén por encima del contenido */
+}
+
+/* Ajusta la posición de las opciones principales del menú */
+.p-menu-list {
+  position: relative;
+}
+</style>

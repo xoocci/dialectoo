@@ -1,0 +1,393 @@
+<form [formGroup]="form" (ngSubmit)="onUpdate()">
+    
+    <div>
+        <h2>{{'Agregar numero de inventario a articulo'}}</h2>
+    </div>
+    <p-messages *ngIf="noStockMessage" [(value)]="message" [enableService]="false" [closable]="false"></p-messages>
+    <p-toast></p-toast>
+    <ng-container >
+        <div class="row justify-content-center align-items-center my-3 autocomplete-container">
+            <div class="col-12">
+                <span class="p-input-icon-right w-100">
+                    <p-autoComplete class="z-autocomplete"
+                        [placeholder]="'Buscar artículo'"
+                        [suggestions]="filteredItems" 
+                        [showEmptyMessage]="true"
+                        [emptyMessage]="'Artículo no encontrado'"
+                        (completeMethod)="searchItems($event)" 
+                        (onSelect)="onSelectItem($event); change({value:1})"
+                        field="article"
+                        [autofocus]="true">
+                        <ng-template let-item pTemplate="item">
+                            <div>{{item.idarticulo }} - {{item.nombre }}</div>
+                        </ng-template>
+                    </p-autoComplete>
+                </span>
+            </div>
+        </div>
+    </ng-container>
+
+    <div class="col-12 form-group fs-14px" style="display: none;">
+        <label for="idarticulo" class="mb-2">ID</label>
+        <input 
+            id="idarticulo"
+            pInputText
+            type="text" 
+            class="form-control o-bg-gray-50 fs-14px py-2" 
+            formControlName="idarticulo"
+            [placeholder]="'idarticulo'">
+    
+    </div>
+  
+    <div class="col-12 form-group fs-14px mb-2">
+        <label for="tipo" class="mb-2">Tipo</label>
+        <br/>
+        <p-dropdown 
+             inputId="tipo"
+            class="o-dropdown-type"
+            formControlName="tipo" 
+            optionLabel="tipo" 
+            placeholder="Selecciona un tipo"
+            [options]="crudService.tipos" 
+            (onChange)="crudService.setTypeSelected($event)"
+        ></p-dropdown>
+        <div class="m-0 p-0" *ngIf="form.get('tipo')?.hasError('required') && form.get('tipo')?.touched">
+            <span class="fs-12px text-red-500">El campo es requerido</span>
+        </div>
+    </div>
+
+    
+    <div class="separator mt-3"></div>
+
+        <div class="col-12 form-group fs-14px">
+            <label for="nombre" class="mb-2">Nombre<span style="color:red">*</span></label>
+            <input id="nombre" pInputText type="text" class="form-control o-bg-gray-50 fs-14px py-2" formControlName="nombre"
+                [placeholder]="'4k Proyector with WIFI'" readonly>
+                <div class="m-0 p-0" *ngIf="form.get('nombre')?.hasError('required') && form.get('nombre')?.touched">
+                    <span class="fs-12px text-red-500">El campo es requerido</span>
+                </div>
+                <div *ngIf="form.get('nombre')?.hasError('minlength') && form.get('nombre')?.touched">
+                    <p class="text-red-500">Debe tener al menos 2 caracteres.</p>
+                </div>
+                <div *ngIf="form.get('nombre')?.hasError('maxlength') && form.get('nombre')?.touched">
+                    <p class="text-red-500">No debe superar los 30 caracteres.</p>
+                </div>
+                <div class="m-0 p-0" *ngIf="form.get('nombre')?.hasError('pattern') && form.get('nombre')?.touched">
+                    <span class="fs-12px text-red-500">Solo se permiten letras</span>
+                </div>
+        </div>
+
+        <ng-container *ngIf="crudService.typeSelected?.id === 1" style="display: none;">
+            <div class="col-12 form-group fs-14px" >
+                <label for="modeloe" class="my-2">Modelo<span style="color:red">*</span></label>
+                <input id="modeloe" pInputText type="text" class="form-control o-bg-gray-50 fs-14px py-2" formControlName="modeloe"
+                    [placeholder]="'EJ-234'" readonly>
+                    <div class="m-0 p-0" *ngIf="form.get('modeloe')?.hasError('required') && form.get('modeloe')?.touched">
+                        <span class="fs-12px text-red-500">El campo es requerido</span>
+                    </div>
+                    <div *ngIf="form.get('modeloe')?.hasError('minlength') && form.get('modeloe')?.touched">
+                        <p class="text-red-500">Debe tener al menos 2 caracter.</p>
+                    </div>
+                    <div *ngIf="form.get('modeloe')?.hasError('maxlength') && form.get('modeloe')?.touched">
+                        <p class="text-red-500">No debe superar los 20 caracteres.</p>
+                    </div>
+                    <div class="m-0 p-0" *ngIf="form.get('modeloe')?.hasError('pattern') && form.get('modeloe')?.touched">
+                        <span class="fs-12px text-red-500">Solo se permiten letras, numeros y guiones</span>
+                    </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="crudService.typeSelected?.id === 2" style="display: none;">
+            <div class="col-12 form-group fs-14px">
+                <label for="tipoa" class="my-2">Tipo<span style="color:red">*</span></label>
+                <input id="tipoa" pInputText type="text" class="form-control o-bg-gray-50 fs-14px py-2" formControlName="tipoa"
+                    [placeholder]="'EJ-234'" readonly>
+                    <div class="m-0 p-0" *ngIf="form.get('tipoa')?.hasError('required') && form.get('tipoa')?.touched">
+                        <span class="fs-12px text-red-500">El campo es requerido</span>
+                    </div>
+                    <div *ngIf="form.get('tipoa')?.hasError('minlength') && form.get('tipoa')?.touched">
+                        <p class="text-red-500">Debe tener al menos 2 caracter.</p>
+                    </div>
+                    <div *ngIf="form.get('tipoa')?.hasError('maxlength') && form.get('tipoa')?.touched">
+                        <p class="text-red-500">No debe superar los 20 caracteres.</p>
+                    </div>
+                    <div class="m-0 p-0" *ngIf="form.get('tipoa')?.hasError('pattern') && form.get('tipoa')?.touched">
+                        <span class="fs-12px text-red-500">Solo se permiten letras, numeros y guiones</span>
+                    </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="crudService.typeSelected?.id === 3" style="display: none;">
+            <div class="col-12 form-group fs-14px">
+                <label for="presentacion" class="my-2">Presentacion<span style="color:red">*</span></label>
+                <input id="presentacion" pInputText type="text" class="form-control o-bg-gray-50 fs-14px py-2" formControlName="presentacion"
+                    [placeholder]="'ES-001-2R'" readonly>
+                    <div class="m-0 p-0" *ngIf="form.get('presentacion')?.hasError('required') && form.get('presentacion')?.touched">
+                        <span class="fs-12px text-red-500">El campo es requerido</span>
+                    </div>
+                    <div *ngIf="form.get('presentacion')?.hasError('minlength') && form.get('presentacion')?.touched">
+                        <p class="text-red-500">Debe tener al menos 2 caracteres.</p>
+                    </div>
+                    <div *ngIf="form.get('presentacion')?.hasError('maxlength') && form.get('presentacion')?.touched">
+                        <p class="text-red-500">No debe superar los 20 caracteres.</p>
+                    </div>
+                    <div class="m-0 p-0" *ngIf="form.get('presentacion')?.hasError('pattern') && form.get('presentacion')?.touched">
+                        <span class="fs-12px text-red-500">Solo se permiten letras</span>
+                    </div>
+            </div>
+        </ng-container>
+
+        <div class="col-12 form-group fs-14px" style="display: none;">
+            <label for="marca" class="my-2">Marca<span style="color:red">*</span></label>
+            <input id="marca" pInputText class="form-control fs-14px py-2" formControlName="marca" [placeholder]="'HP'">
+            <div *ngIf="form.get('marca')?.hasError('minlength') && form.get('marca')?.touched">
+                <p class="text-red-500">Debe tener al menos 2 caracteres.</p>
+            </div>
+            <div *ngIf="form.get('marca')?.hasError('maxlength') && form.get('marca')?.touched">
+                <p class="text-red-500">No debe superar los 20 caracteres.</p>
+            </div>
+            <div class="m-0 p-0" *ngIf="form.get('marca')?.hasError('pattern') && form.get('marca')?.touched">
+                <span class="fs-12px text-red-500">Solo se permiten letras y numeros</span>
+            </div>
+            <div class="m-0 p-0" *ngIf="form.get('marca')?.hasError('required') && form.get('marca')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+        </div>
+        <div class="col-12 form-group fs-14px" style="display: none;">
+            <label for="color" class="my-2">Color<span style="color:red">*</span></label>
+            <input id="color" pInputText class="form-control fs-14px py-2" formControlName="color" [placeholder]="'Blanco'">
+            <div class="m-0 p-0" *ngIf="form.get('color')?.hasError('pattern') && form.get('color')?.touched">
+                <span class="fs-12px text-red-500">Solo se permiten letras</span>
+            </div>
+            <div *ngIf="form.get('color')?.hasError('minlength') && form.get('color')?.touched">
+                <p class="text-red-500">Debe tener al menos 2 caracteres.</p>
+            </div>
+            <div *ngIf="form.get('color')?.hasError('maxlength') && form.get('color')?.touched">
+                <p class="text-red-500">No debe superar los 20 caracteres.</p>
+            </div>
+            <div class="m-0 p-0" *ngIf="form.get('color')?.hasError('required') && form.get('color')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+        </div>
+
+        <div class="col-12 form-group fs-14px" style="display: none;">
+            <label for="descripcion" class="my-2">Descripción<span style="color:red">*</span></label>
+            <input id="descripcion" pInputText class="form-control fs-14px py-2" formControlName="descripcion"
+                [placeholder]="'Proyector con dos entradas de audio ...'">
+                <div *ngIf="form.get('descripcion')?.hasError('maxlength') && form.get('descripcion')?.touched">
+                    <p class="text-red-500">No debe superar los 300 caracteres.</p>
+                </div>
+                <div class="m-0 p-0" *ngIf="form.get('descripcion')?.hasError('required') && form.get('descripcion')?.touched">
+                    <span class="fs-12px text-red-500">El campo es requerido</span>
+                </div>
+        </div>
+        <div class="col-12 form-group fs-14px" >
+            <label for="stock" class="my-2">Cantidad a eliminar<span style="color:red">*</span></label>
+            <br />
+            <p-inputNumber 
+             [min]="0"
+             [max]="itemSelected?.stock"
+              mode="decimal"
+               [placeholder]="'0'"
+                class="z-inputNumber" 
+                formControlName="stock"
+                 inputId="stock"
+                [useGrouping]="false"
+                (ngModelChange)="onChangeVS($event)"
+                >
+            </p-inputNumber>
+            <br />
+            <div class="m-0 p-0" *ngIf="form.get('stock')?.hasError('required') && form.get('stock')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+            <div class="m-0 p-0" *ngIf="form.get('stock')?.hasError('pattern') && form.get('stock')?.touched">
+                <span class="fs-12px text-red-500">Solo se permiten números positivos</span>
+            </div>
+            <div *ngIf="form.get('stock')?.hasError('stockMsmError') && form.get('stock')?.touched">
+                <p class="text-red-500">El stock  no debe ser menor que stock minimo.</p>
+              </div>
+              <div *ngIf="form.get('stock')?.hasError('stockMensmaxError') && form.get('stock')?.touched">
+                <p class="text-red-500">El stock no debe ser mayor que stock maximo.</p>
+              </div>
+        </div>
+
+        <div class="col-12 form-group fs-14px" style="display: none;">
+            <label for="stockmin" class="my-2">Stock mínimo<span style="color:red">*</span></label>
+            <br />
+            <p-inputNumber 
+             [min]="0" 
+             mode="decimal" 
+             [placeholder]="'0'" 
+             class="z-inputNumber"
+              formControlName="stockmin" 
+              inputId="stockmin"
+              
+                [useGrouping]="false">
+            </p-inputNumber>
+            <br />
+            <div class="m-0 p-0" *ngIf="form.get('stockmin')?.hasError('required') && form.get('stockmin')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+            <div class="m-0 p-0" *ngIf="form.get('stockmin')?.hasError('pattern') && form.get('stockmin')?.touched">
+                <span class="fs-12px text-red-500">Solo se permiten números positivos</span>
+            </div>
+        </div>
+
+        <div class="col-12 form-group fs-14px" style="display: none;">
+            <label for="stockmax" class="my-2">Stock máximo<span style="color:red">*</span></label>
+            <br />
+            <p-inputNumber
+              [min]="0" 
+              mode="decimal"
+               [placeholder]="'0'" 
+               class="z-inputNumber" 
+               formControlName="stockmax" 
+               inputId="stockmax"
+               
+                [useGrouping]="false">
+            </p-inputNumber>
+            <br />
+            <div class="m-0 p-0" *ngIf="form.get('stockmax')?.hasError('required') && form.get('stockmax')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+            <div class="m-0 p-0" *ngIf="form.get('stockmax')?.hasError('pattern') && form.get('stockmax')?.touched">
+                <span class="fs-12px text-red-500">Solo se permiten números positivos</span>
+            </div>
+            <div *ngIf="form.get('stockmax')?.hasError('stockMinMaxError') && form.get('stockmax')?.touched">
+                <p class="text-red-500">El stock maximo no debe ser menor que stock minimo.</p>
+              </div>
+        </div>
+
+         <!-- Campos de números de inventario y serie -->
+         <ng-container *ngIf="crudService.typeSelected?.id === 1 && stockNuevo > stockAct">
+            <span style="color:red">Proporcionar los identificadores(No Inventarios) asi como los numeros de serie unicos para cada uno de los nuevos elementos.</span>
+            <div class="col-12 form-group fs-14px">
+                <label for="noinventarioe" class="my-2">Número(s) de inventario <span style="color:red">*</span></label>
+                <!-- Input para número de inventario -->
+                <input id="noinventarioe" pInputText type="text" class="form-control o-bg-gray-50 fs-14px py-2"
+                    formControlName="noinventarioe" [placeholder]="'ISC-1243FTR-4AKL'">
+
+                    <label for="seriee" class="my-2">Serie(s) <span style="color:red">*</span></label>
+                    <!-- Input para serie -->
+                    <input id="seriee" type="text" class="form-control o-bg-gray-50 fs-14px py-2" formControlName="seriee"
+                        [placeholder]="'XYZ123ACF3'">
+                <!-- Botón para agregar número de inventario -->
+                <button type="button" class="btn btn-primary mt-2" (click)="agregarIdentificadoresList()">Agregar</button>
+                <!-- Lista de números de inventario -->
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No. Inventario</th>
+                            <th>N/S</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let noinventarioe of numerosInventarioe; let i = index">
+                            <td>{{ noinventarioe }}</td>
+                            <td>{{ series[i] }}</td>
+                            <td>
+                                <button class="btn btn-sm btn-danger" (click)="eliminarIdentificadoresList(i)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Resto del código ... -->
+            </div>
+
+            
+        </ng-container>
+        <!-- Campos de números de inventario y serie -->
+        <ng-container *ngIf="crudService.typeSelected?.id === 1 && stockNuevo < stockAct">
+            <span style="color:red">Seleccione los identificadores a eliminar</span>
+            <div class="col-12 form-group fs-14px">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No. Inventario</th>
+                            <th>N/S</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let noinventarioeD of numerosInventarioeD; let i = index">
+                            <td>{{ noinventarioeD }}</td>
+                            <td>{{ seriesD[i] }}</td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-danger" (click)="eliminarIdentificadoresListD(i)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Resto del código ... -->
+            </div>
+
+            
+        </ng-container>
+        <ng-container *ngIf="crudService.typeSelected?.id === 2 && stockNuevo > stockAct">
+            <span style="color:red">Proporcionar los identificadores(No Inventarios) unicos para cada uno de los nuevos elementos. </span>
+            <div class="col-12 form-group fs-14px">
+                <label for="noinventarioa" class="my-2">Número(s) de inventario <span style="color:red">*</span></label>
+                <!-- Input para número de inventario -->
+                <input id="noinventarioa" pInputText type="text" class="form-control o-bg-gray-50 fs-14px py-2"
+                    formControlName="noinventarioa" [placeholder]="'ISC-1243FTR-4AKL'">
+                <!-- Botón para agregar número de inventario -->
+                <button type="button" class="btn btn-primary mt-2" (click)="agregarNumeroInventarioa()">Agregar</button>
+                <!-- Lista de números de inventario -->
+ 
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No. Inventario</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let noinventarioa of numerosInventarioa; let i = index">
+                            <td>{{ noinventarioa }}</td>
+                            <td>
+                                <button  class="btn btn-sm btn-danger" (click)="eliminarNumeroInventarioa(i)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Resto del código ... -->
+            </div>
+        
+        </ng-container>
+
+        <ng-container *ngIf="crudService.typeSelected?.id === 2 && stockNuevo < stockAct">
+            <span style="color:red">Seleccione los identificadores a eliminar</span>
+            <div class="col-12 form-group fs-14px">            
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No. Inventario</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let noinventarioaD of numerosInventarioaD; let i = index">
+                            <td>{{ noinventarioaD }}</td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-danger" (click)="eliminarNumeroInventarioaD(i)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Resto del código ... -->
+            </div>
+        
+        </ng-container>
+
+     <!--   <div class="col-12 form-group fs-14px">
+            <label  class="my-2">Asignable</label>
+            <br />
+            <p-toggleButton formControlName="asignable" onLabel="Si" offLabel="No"></p-toggleButton>
+        </div>-->
+        <span style="color:red">*Campos obligatorios</span>
+        <div class="w-100 d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary mt-4"> Registrar </button>
+        </div>
+</form>

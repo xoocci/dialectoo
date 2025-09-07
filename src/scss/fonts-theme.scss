@@ -1,0 +1,103 @@
+$pn-font-path: "./fonts" !default;
+
+@font-face {
+   font-family: 'ProximaNovaBold';
+   src: url($pn-font-path+"/proxima_nova_bold.ttf") format("truetype");
+}
+
+@font-face {
+   font-family: 'ProximaNovaRegular';
+   src: url($pn-font-path+"/proxima_nova_regular.ttf") format("truetype");
+}
+
+@font-face {
+   font-family: 'RobotoCondensedBold';
+   src: url($pn-font-path+"/RobotoCondensed-Bold.ttf") format("truetype");
+}
+
+@font-face {
+   font-family: 'RobotoCondensedLight';
+   src: url($pn-font-path+"/RobotoCondensed-Regular.ttf") format("truetype");
+}
+
+$roboto-condensed: 'RobotoCondensedLight', sans-serif;
+$proxima-nova: 'ProximaNovaRegular', sans-serif;
+
+$light: 300;
+$regular: 400;
+$normal: 500;
+$semi: 600;
+$bold: 700;
+
+@mixin font($font_name, $section, $weight, $font_size, $font_family, $font_weight, $line_height) {
+    .#{$font_name}-#{$section}-#{$weight} {
+        font-size: $font_size;
+        font-family: $font_family;
+        font-weight: $font_weight !important;
+        line-height: $line_height;
+    }
+}
+
+@include font('roboto', 'display', 'heavy', 48px, $roboto-condensed, $bold, 48px);
+@include font('roboto', 'display', 'light', 48px, $roboto-condensed, $light, 48px);
+@include font('roboto', 'headline', 'heavy', 24px, $roboto-condensed, $bold, 32px);
+@include font('roboto', 'headline', 'light', 24px, $roboto-condensed, $light, 32px);
+@include font('roboto', 'title', 'heavy', 20px, $roboto-condensed, $bold, 28px);
+@include font('roboto', 'title', 'light', 20px, $roboto-condensed, $light, 28px);
+@include font('roboto', 'bt', 'heavy', 20px, $roboto-condensed, $bold, 28px);
+@include font('roboto', 'bt', 'medium', 20px, $roboto-condensed, $semi, 28px);
+@include font('roboto', 'bt', 'light', 20px, $roboto-condensed, $light, 28px);
+@include font('roboto', 'dash', 'normal', 16px, $roboto-condensed, $normal, 19px);
+@include font('roboto', 'tab', 'heavy', 14px, $roboto-condensed, $bold, 16.41px);
+@include font('roboto', 'tab', 'regular', 14px, $roboto-condensed, $regular, 16.41px);
+@include font('roboto', 'checkboxMenuFlexible', 'bold', 16px, $roboto-condensed, $bold, 18.75px);
+
+@include font('proximan', 'display', 'heavy', 36px, $proxima-nova, $bold, 44px);
+@include font('proximan', 'display', 'light', 36px, $proxima-nova, $light, 44px);
+@include font('proximan', 'headline', 'heavy', 24px, $proxima-nova, $bold, 32px);
+@include font('proximan', 'headline', 'light', 24px, $proxima-nova, $light, 32px);
+@include font('proximan', 'title', 'heavy', 21px, $proxima-nova, $bold, 28px);
+@include font('proximan', 'title', 'light', 21px, $proxima-nova, $light, 28px);
+@include font('proximan', 'subheader', 'heavy', 18px, $proxima-nova, $semi, 24px);
+@include font('proximan', 'subheader', 'regular', 18px, $proxima-nova, $regular, 24px);
+@include font('proximan', 'subheader', 'light', 18px, $proxima-nova, $light, 24px);
+@include font('proximan', 'nava', 'regular', 16px, $proxima-nova, $regular, 18px);
+@include font('proximan', 'body', 'heavy', 16px, $proxima-nova, $bold, 20px);
+@include font('proximan', 'body', 'light', 16px, $proxima-nova, $light, 20px);
+@include font('proximan', 'caption', 'heavy', 14px, $proxima-nova, $bold, 16px);
+@include font('proximan', 'caption', 'light', 14px, $proxima-nova, $light, 16px);
+@include font('proximan', 'small', 'heavy', 12px, $proxima-nova, $bold, 14px);
+@include font('proximan', 'small', 'regular', 12px, $proxima-nova, regular, 14px);
+@include font('proximan', 'small', 'light', 12px, $proxima-nova, $light, 14px);
+@include font('proximan', 'grid_title', 'heavy', 14px, $proxima-nova, $bold, 14px);
+@include font('proximan', 'grid', 'regular', 16px, $proxima-nova, $regular, 16px);
+@include font('proximan', 'shareReportDialog', 'heavy', 24px, $proxima-nova, $bold, 32px);
+@include font('proximan', 'stepperFlexTitle', 'bold', 16px, $proxima-nova, $bold, 16px);
+@include font('proximan', 'stepperFlexTitle', 'regular', 16px, $proxima-nova, $regular, 16px);
+@include font('proximan', 'checkboxFlexible', 'regular', 16px, $proxima-nova, $regular, 22px);
+@include font('proximan', 'flexTableTitle', 'bold', 14px, $proxima-nova, $bold, 14px);
+@include font('proximan', 'flexTableTd', 'regular', 16px, $proxima-nova, $regular, 16px);
+
+/* fallback */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/materialsymbolsoutlined-06-10-2022.woff2") format('woff2');
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  /*line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -moz-font-feature-settings: 'liga';
+  -moz-osx-font-smoothing: grayscale;*/
+}

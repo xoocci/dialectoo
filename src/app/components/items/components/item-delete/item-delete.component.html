@@ -1,0 +1,85 @@
+
+<p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+<section class="my-4 w-100">
+    <div>
+        <h2>{{'Eliminar articulo'}}</h2>
+    </div>
+    <p-messages *ngIf="noStockMessage" [(value)]="message" [enableService]="false" [closable]="false"></p-messages>
+    <p-toast></p-toast>
+    <ng-container >
+        <div class="row justify-content-center align-items-center my-3 autocomplete-container">
+            <div class="col-12">
+                <span class="p-input-icon-right w-100">
+                    <p-autoComplete class="z-autocomplete"
+                        [placeholder]="'Buscar artículo'"
+                        [suggestions]="filteredItems" 
+                        [showEmptyMessage]="true"
+                        [emptyMessage]="'Artículo no encontrado'"
+                        (completeMethod)="searchItems($event)" 
+                        (onSelect)="onSelectItem($event); change({value:1})"
+                        field="article"
+                        [autofocus]="true">
+                        <ng-template let-item pTemplate="item">
+                            <div>{{item.idarticulo }} - {{item.nombre }}</div>
+                        </ng-template>
+                    </p-autoComplete>
+                </span>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container >
+        <form [formGroup]="formAssignItem" (ngSubmit)="OnDelete()"  class="d-flex justify-content-center">
+            <div class="col-12">
+
+
+                <div class="col-12 form-group mt-3 fs-14px">
+                    <label for="idarticulo" class="mb-2">Id articulo</label>
+                    <input id="idarticulo" formControlName="idarticulo" value="{{itemSelected?.idarticulo}}" type="text" class="form-control" readonly>
+                </div>
+                <div class="col-12 form-group mt-3 fs-14px">
+                    <label for="nombre" class="mb-2">Nombre</label>
+                    <input id="nombre" formControlName="nombre" value="{{itemSelected?.nombre}}" type="text" class="form-control" readonly>
+                </div>
+                <div class="col-12 form-group mt-3 fs-14px">
+                    <label for="marca" class="mb-2">Marca</label>
+                    <input id="marca" formControlName="marca" value="{{itemSelected?.marca}}" type="text" class="form-control" readonly>
+                </div>
+                <div class="col-12 form-group mt-3 fs-14px">
+                    <label for="color" class="mb-2">Color</label>
+                    <input id="color" formControlName="color" value="{{itemSelected?.color}}" type="text" class="form-control" readonly>
+                </div>
+                <div class="col-12 form-group mt-3 fs-14px">
+                    <label for="stock" class="mb-2">Stock </label>
+                    <input id="stock" formControlName="stock" value="{{itemSelected?.stock}}" type="text" class="form-control" readonly>
+                </div>
+
+            
+
+            
+            <input type="hidden" id="iddocente" formControlName="iddocente" [value]="employeeSelected?.rfc" />
+            <input type="hidden" id="idresponsable" formControlName="idresponsable" value="{{idresponsable}}" class="form-control" readonly />
+            <input type="hidden" id="fecha_asignacion" formControlName="fecha_asignacion" value="{{ getCurrentDate() }}" class="form-control" readonly />
+            
+            <div class="w-100 d-flex justify-content-end">
+                <button type="submit"  class="btn btn-danger mt-4" (onClick)="OnDelete()"> Eliminar </button>
+            </div>
+            
+            </div>
+            
+        </form>
+    </ng-container>
+    <ng-template #messageSearch>
+        <div class="d-flex justify-content-center align-items-center my-5">
+            <div class="py-5">
+                <small  *ngIf="employeeSelected" class="fs-16px bg-gray-300 "> ¡Escribe el nombre o el folio del artículo que deseas buscar!</small>
+            </div>
+        </div>
+    </ng-template>
+    <ng-template #messageSearchEmployee>
+        <div class="d-flex justify-content-center align-items-center my-5">
+            <div class="py-5">
+                <small class="fs-16px bg-gray-300 ">¡Escribe el nombre del empleado al que deseas asignar un artículo !</small>
+            </div>
+        </div>
+    </ng-template>
+</section>

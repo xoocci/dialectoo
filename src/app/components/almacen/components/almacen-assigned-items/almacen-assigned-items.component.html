@@ -1,0 +1,75 @@
+<p-toast position="top-center"></p-toast>
+<p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+<section class="mt-4 mb-2">
+    <div class="row justify-content-center align-items-center my-3 autocomplete-container">
+        <div class="col-12">
+            <span class="p-input-icon-right w-100">
+                <p-autoComplete 
+                    #autocompletealmacen
+                    class="z-autocomplete"
+                    [placeholder]="'Buscar empleado'"
+                    [suggestions]="crudService.filteredalmacens" 
+                    [showEmptyMessage]="true"
+                    [showClear]="true"
+                    [emptyMessage]="'Empleado no encontrado'"
+                    (completeMethod)="crudService.searchalmacens($event, autocompletealmacen)" 
+                    (onSelect)="crudService.setalmacenSelected($event)"
+                    field="almacen"
+                    [autofocus]="true">
+                    <ng-template let-almacen pTemplate="item">
+                        <div>{{almacen.id }} - {{almacen?.nombre }} {{almacen?.primer_apellido}} {{almacen?.segundo_apellido}}</div>
+                    </ng-template>
+                </p-autoComplete>
+            </span>
+        </div>
+    </div>
+    <ng-container *ngIf="almacenSelected">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1> Artículos asignados </h1>
+            <div>
+                <p-button label="Asignar Artículo" type="button" (click)="crudService.OnAssignItem()" icon="pi pi-plus"></p-button>
+            </div>
+        </div>
+        <div>
+            <h3> 
+            <strong>Nombre del empleado: </strong> 
+            {{
+                almacenSelected?.nombre + " "+ 
+                almacenSelected?.primer_apellido + " "+ 
+                almacenSelected?.segundo_apellido
+            }}  
+            </h3>
+        </div>
+        <div>
+            <p-table #almacenTable [value]="crudService.almacenSelected?.articulos!" [paginator]="true" [rows]="5"
+                [showCurrentPageReport]="true"
+                currentPageReportTemplate="Motrando {first} al {last} de {totalRecords} artículos"
+                [rowsPerPageOptions]="[10, 25, 50]">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th id="art_id" style="width:3%">Id</th>
+                        <th id="art_name" style="width:25%">Artículo</th>
+                        <th id="art_stock" style="width:60%">Cantidad</th>
+                        <th id="art_acciones" style="width:5%"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-articulo>
+                    <tr>
+                        <td style="width:3%">{{ articulo.id }}</td>
+                        <td style="width:25%">{{ articulo.name }}</td>
+                        <td style="width:60%">{{ articulo.stock }}</td>
+                        <td style="width:5%">
+                            <div>
+                                <p-button pTooltip="Registrar devolución" tooltipPosition="top"
+                                    styleClass="z-button-action p-button-secondary p-button-text d-inline-flex justify-content-center align-items-center text-center"
+                                    (click)="crudService.setItemSelected(articulo); crudService.OnRemoveItem()">
+                                    <i class="pi pi-replay text-gray-600"></i>
+                                </p-button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+    </div>
+    </ng-container>
+</section>

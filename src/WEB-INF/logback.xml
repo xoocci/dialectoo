@@ -1,0 +1,12 @@
+<configuration scan="true" scanPeriod="30 seconds">
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+	<file>/var/log/webapps/${deploy_as}/${deploy_as}_${HOSTNAME:-unknown_host}.log</file>
+	<append>true</append>	  
+	<encoder>
+		<pattern>%-30(%date{ISO8601} [%thread]) %-5level %logger{32} - %msg%n</pattern>
+	</encoder>
+  </appender>
+	<root level='${APPLICATIONS_LOG_LEVEL[${application}]}'>  
+		<appender-ref ref="FILE" />
+	</root>
+</configuration>

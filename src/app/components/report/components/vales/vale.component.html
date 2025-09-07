@@ -1,0 +1,164 @@
+<p-toast position="top-center"></p-toast>
+<p-confirmDialog [style]="{width: '50vw'}"></p-confirmDialog>
+<section class="mt-4 mb-2"  >
+    <div>
+        <h2>{{'Vales de resguardo de bienes muebles'}}</h2>
+    </div>
+    
+    <div class="col-3 form-group fs-14px">
+      <label for="tipoVale" class="mt-2 mb-2">Tipo de vale <span style="color:red">*</span></label>
+      <select id="tipoVale" class="form-control fs-14px py-2" (change)="onChangetipoVale($event)">
+          <option value="0" >Seleccione el tipo de vale</option>
+          <option value="1">Inventario</option>
+          <option value="2">Por docente</option>
+      </select>
+      
+  </div>
+
+
+  <div *ngIf="opcionVale == 1" class="col-3 form-group fs-14px mt-2">
+    <div>
+      <input type="radio" id="byClass" name="tipoInvent" value="1" [(ngModel)]="tipoInvent">
+      <label for="byClass">Por clasificacion</label>
+    
+      <input type="radio" id="byArt" name="tipoInvent" value="2" [(ngModel)]="tipoInvent">
+      <label for="byArt">Por articulo</label>
+    </div>
+  </div>
+
+  <div *ngIf="opcionVale == 1 && tipoInvent == 2" class="row justify-content-center align-items-center my-3 autocomplete-container">
+    <div class="col-12">
+        <span class="p-input-icon-right w-100">
+            <p-autoComplete class="z-autocomplete"
+                [placeholder]="'Buscar artículo'"
+                [suggestions]="filteredItems" 
+                [showEmptyMessage]="true"
+                [emptyMessage]="'Artículo no encontrado'"
+                (completeMethod)="searchItems($event)" 
+                (onSelect)="onSelectItem($event); "
+                field="article"
+                [autofocus]="true">
+                <ng-template let-item pTemplate="item">
+                    <div>{{item.idarticulo }} - {{item.nombre }}</div>
+                </ng-template>
+            </p-autoComplete>
+        </span>
+    </div>
+    
+    <ng-container *ngIf="itemSelected" id="miSection">
+      <div>
+        <br>
+        
+          <h3> 
+          <strong>Articulo: </strong> 
+          {{
+            itemSelected?.nombre 
+          }}  
+          </h3>
+      </div>
+  </ng-container>
+</div>
+
+
+  <div  *ngIf="opcionVale == 1 && tipoInvent == 1" class="col-3 form-group fs-14px">
+    <label for="tipoClasificacion" class="mt-2 mb-2">Clasificacion <span style="color:red">*</span></label>
+    <select id="tipoClasificacion" class="form-control fs-14px py-2" (change)="onChangetipoClasificacion($event)">
+        <option value="0" >Seleccione el tipo de clasificación</option>
+        <option value="1">Equipos de computo</option>
+        <option value="2">Activos fijos</option>
+        <option value="3">Consumibles</option>
+    </select>
+    
+</div>
+
+<div *ngIf="showRadioButtons" class="col-3 form-group fs-14px mt-2">
+  <div>
+    <input type="radio" id="ninventario" name="classificationType" value="1" [(ngModel)]="classificationType">
+    <label for="ninventario">No. Inventario</label>
+ 
+    <input type="radio" id="stock" name="classificationType" value="2" [(ngModel)]="classificationType">
+    <label for="stock">Stock</label>
+  </div>
+</div>
+
+
+
+  
+    <div *ngIf="opcionVale == 2" class="row justify-content-center align-items-center my-3 autocomplete-container">
+        <div class="col-12">
+            <span class="p-input-icon-right w-100">
+                <p-autoComplete 
+                    #autocompleteEmployee
+                    class="z-autocomplete"
+                    [placeholder]="'Buscar Empleado'"
+                    [suggestions]="filteredEmployees" 
+                    [showEmptyMessage]="true"
+                    [showClear]="true"
+                    [emptyMessage]="'Empleado no encontrado'"
+                    (completeMethod)="searchEmployees($event, autocompleteEmployee)" 
+                    (onSelect)="setEmployeeSelected($event)"
+                    field="employee"
+                    [autofocus]="true">
+                    <ng-template let-employee pTemplate="item">
+                        <div>{{employee.rfc }} - {{employee?.nombre }} {{employee?.apellido_p}} {{employee?.apellido_m}}</div>
+                    </ng-template>
+                </p-autoComplete>
+            </span>
+            
+        </div>
+        
+    </div>
+    
+    <ng-container *ngIf="employeeSelected" id="miSection">
+        <div>
+            <h3> 
+            <strong>Nombre del empleado: </strong> 
+            {{
+                employeeSelected?.nombre 
+            }}  
+            </h3>
+        </div>
+    </ng-container>
+</section>
+
+<button (click)="generatePDF()"  class="btn btn-primary mt-4">Generar PDF</button>
+
+<style>
+  .table-row:not(.hovered-row):hover {
+    background-color: inherit !important; /* Evita que se aplique un color de fondo al pasar el cursor sobre las filas */
+    cursor: default; /* Establece el cursor predeterminado al pasar el cursor sobre las filas */
+}
+  .custom-dialog {
+  width: 400px;
+}
+
+.table-container {
+  border: 2px solid rgba(37, 143, 241, 0.329); /* Cambia el color del borde a azul claro opaco */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.details-table {
+  width: 100%;
+}
+
+.header-cell {
+  background-color: rgba(37, 143, 241, 0.329); /* Cambia el color de fondo a azul claro opaco */
+  text-align: left;
+  padding: 8px;
+}
+
+.label-cell {
+  width: 40%;
+  background-color: #f8f8f8;
+  text-align: right;
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+.data-cell {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+</style>

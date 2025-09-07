@@ -1,0 +1,119 @@
+<div>
+    <p-table #employeeTable [value]="articulosasigandosa! | orderByType" [paginator]="true" [rows]="5"
+             [showCurrentPageReport]="true"
+             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} artículos"
+             [rowsPerPageOptions]="[5, 10, 25, 50]">
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width:10%; font-size: smaller;">Id articulo</th>
+                <th style="width:10%; font-size: smaller;">Artículo</th>
+                <th style="width:30%; font-size: smaller;">No. Inventario</th>
+                <th style="width:10%; font-size: smaller;">No. Serie</th>
+                <th style="width:10%; font-size: smaller;">Fecha</th>
+                <th style="width:15%; font-size: smaller;">Asignado Por</th>
+                <th style="width:15%; font-size: smaller;">Tipo</th>
+                <th style="width:5%; font-size: smaller;">Detalles prestamo</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-articulo>
+            <tr [ngStyle]="getRowStyle(articulo)" class="table-row">
+                <td style="width:10%; font-size: smaller;">{{ articulo.idarticulo }}</td>
+                <td style="width:10%; font-size: smaller;">{{ articulo.nombre_articulo }}</td>
+                <td style="width:30%; font-size: smaller;">{{ articulo.identificador_articulo}}</td>
+                <td style="width:10%; font-size: smaller;">{{ articulo.numero_serie || 'N/A' }}</td>
+                <td style="width:10%; font-size: smaller;">{{ articulo.fecha }}</td>
+                <td style="width:15%; font-size: smaller;">{{ articulo.nombre_completo_responsable }}</td>
+                <td style="width:15%; font-size: smaller;">{{ articulo.tipo }}</td>
+                <td style="width:5%; font-size: smaller;">
+                    <div>
+                        <p-button *ngIf="articulo.tipo == 'Préstamo'" pTooltip="Ver detalles" tooltipPosition="top"
+                            styleClass="z-button-action p-button-secondary p-button-text d-inline-flex justify-content-center align-items-center text-center"
+                            (click)="verdetallesPrestamo(articulo); showModal = true;">
+                            <i class="pi pi-eye text-gray-600"></i>
+                        </p-button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+  
+  <p-dialog header="{{ devSelected?.nombre_articulo }}" [(visible)]="showModal" [modal]="true" [responsive]="true" class="custom-dialog">
+    <div class="table-container">
+      <table class="details-table">
+        <tr>
+          <th colspan="2" class="header-cell">Detalles del préstamo</th>
+        </tr>
+        <tr>
+          <td class="label-cell">Prestamo realizado a las:</td>
+          <td>{{ devSelected?.hora }}</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Aula:</td>
+          <td>{{ devSelected?.aula }}</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Materia:</td>
+          <td>{{ devSelected?.materia }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Docente:</td>
+            <td>{{ devSelected?.nombre_completo_docente }}</td>
+          </tr>
+        <tr>
+          <td class="label-cell">Observaciones:</td>
+          <td>{{ devSelected?.observaciones }}</td>
+        </tr>
+        
+        <!-- Agrega más detalles según sea necesario -->
+      </table>
+    </div>
+  </p-dialog>
+
+
+  
+  
+<style>
+    .table-row {
+    line-height: 1.5; /* Ajusta este valor para reducir la altura de las filas */
+}
+
+/* Opcional: Reducir la altura de las celdas */
+.table-row td {
+    height: 20px !important; /* Ajusta este valor según sea necesario */
+}
+  .custom-dialog {
+  width: 400px;
+}
+
+.table-container {
+  border: 2px solid rgba(37, 143, 241, 0.329); /* Cambia el color del borde a azul claro opaco */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.details-table {
+  width: 100%;
+}
+
+.header-cell {
+  background-color: rgba(37, 143, 241, 0.329); /* Cambia el color de fondo a azul claro opaco */
+  text-align: left;
+  padding: 8px;
+}
+
+.label-cell {
+  width: 40%;
+  background-color: #f8f8f8;
+  text-align: right;
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+.data-cell {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+</style>

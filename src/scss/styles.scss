@@ -1,0 +1,331 @@
+@import 'oreillyAutoVariables.scss';
+
+/*Spinner container*/
+.loading-indicator {
+  position: fixed;
+  z-index: 999;
+  height: 2em;
+  width: 2em;
+  overflow: show;
+  margin: auto;
+  top: 0;
+  left: 0;
+  bottom: 10em;
+  right: 0;
+}
+
+/*Spinner container Transparent Overlay */
+.loading-indicator:before {
+  content: '';
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(250, 250, 250, 0.53);
+}
+
+html,
+body {
+  height: 100%;
+  background-color: $gray-050;
+}
+
+body {
+  /*margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;*/
+}
+
+
+/*Bootstraps*/
+.form-control:hover {
+  border-color: $primary;
+}
+
+/*primeng*/
+//teble paginator right
+.ng-invalid {
+  border-radius: $danger;
+}
+
+.verticalAlingItemsMiddle {
+  display: flex;
+  /*justify-content: center;*/
+  align-items: center;
+}
+
+.customOverlayPanel>div {
+  padding: 0 !important;
+}
+
+.cursor-pointer,
+.menuLinks>tr {
+  cursor: pointer;
+}
+
+/** Class used by Login, Signup and Forgotpassword components */
+.common-box-container {
+  background: white;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 0px 0px 5px 5px;
+  padding: 0;
+}
+
+.common-box-header {
+  background: $green;
+  color: white;
+
+  span {
+    text-align: center;
+  }
+}
+
+.common-box-main {
+  p {
+    color: $black;
+  }
+
+  a {
+    color: $gray-800;
+    text-decoration: none;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+.common-box-main .p-inputtext,
+.p-password {
+  width: 100% !important;
+}
+
+.right-inner-addon {
+  position: relative;
+}
+
+.right-inner-addon input {
+  padding-right: 35px !important;
+  width: 100%;
+}
+
+.right-inner-addon span {
+  position: absolute;
+  right: 0px;
+  padding: 10px 12px;
+  font-size: 16px;
+}
+
+.common-box-end {
+  a {
+    color: $green;
+    text-decoration: none;
+  }
+}
+
+.common-box-main .p-inputtext.ng-invalid.ng-dirty,
+.p-password.ng-invalid.ng-dirty {
+  border: 1px solid $red-600;
+  border-radius: 5px;
+}
+
+.common-box-main .p-password.ng-invalid.ng-dirty {
+  border: 1px solid $red-600;
+  border-radius: 5px;
+}
+
+// messages style
+.alert-danger-oreilly {
+  color: $black;
+  background-color: $red-50;
+  border-radius: 0;
+  border-color: $red-50;
+
+  span {
+    color: $red-600;
+  }
+}
+
+/** Class used by Login, Signup and Forgotpassword components */
+
+
+//Surround the filter count number with a circle
+.filterCount {
+  padding-left: 0.35em !important;
+  padding-right: 0em;
+  background: transparent;
+  color: white;
+  font: 16px Arial, sans-serif;
+  display: inline;
+}
+
+.btn-download {
+  color: $gray-900;
+}
+
+.btn-download:hover {
+  color: $gray-600;
+}
+
+/*
+.btn{
+  font-family: 'Roboto Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+}
+*/
+
+
+/*Flexible styles*/
+.flex-table>div>.p-datatable-wrapper {
+  margin-top: 0px !important;
+  padding: 0px !important;
+  border-width: 0 !important;
+  border-style: none !important;
+}
+
+.flex-table>.p-datatable-scrollable .p-datatable-thead>tr>th {
+  min-width: 400px !important;
+  width: inherit !important;
+}
+
+.flex-table .p-datatable .p-datatable-thead>tr>th {
+  text-align: left;
+  padding: 1rem 1rem;
+  border: 1px solid #E7E7E7;
+  border-width: 0 0 1px 0;
+  font-weight: 600;
+  color: $gray-500;
+  background: #f8f9fa;
+  transition: box-shadow 0.2s;
+}
+
+.flex-table .p-datatable .p-datatable-tbody>tr>td {
+  text-align: left;
+  border: 1px solid #E7E7E7;
+  border-width: 0 0 1px 0;
+  padding: 1rem 1rem;
+}
+
+/*
+.flex-table > .p-datatable-resizable .p-datatable-thead>tr>th,
+.flex-table > .p-datatable-resizable .p-datatable-tfoot>tr>td,
+.flex-table > .p-datatable-resizable .p-datatable-tbody>tr>td {
+   overflow: inherit !important;
+}*/
+
+.p-datatable .p-datatable-thead>tr>th {
+  width: inherit !important;
+}
+
+.backgroundMaterialSymbol {
+  background-color: $green-100;
+  color: $green-500;
+  padding: .55rem;
+}
+
+.flexSharedStyle>.p-multiselect,
+.flexSharedStyle>.btn-share {
+  width: 100%;
+}
+
+.flexSharedStyle>.p-selectbutton>.p-element {
+  width: 50%;
+}
+
+.flexSharedStyle .maxDialogSize {}
+
+.oreylly-stepper>.mat-stepper-horizontal>.mat-horizontal-stepper-wrapper>.mat-horizontal-stepper-header-container {
+  display: none;
+}
+
+/*End flex report styles*/
+
+/** Class used by Page401Component and Page404Component Components  **/
+.main-container-info {
+  background-color: $white;
+  padding-top: 10%;
+  padding-bottom: 10%;
+
+  a {
+    color: $green-600;
+    text-decoration: none;
+  }
+
+  span {
+    color: $green-600;
+    font-size: 14px;
+  }
+}
+
+.main-container-info [class*="col-"] {
+  padding-top: 30px;
+}
+
+/** End classes used by Page401Component and Page404Component Components  **/
+
+:host ::ng-deep .p-inputtext:enabled:hover {
+  border-color: $primary;
+}
+
+:host ::ng-deep .p-inputtext:enabled:focus {
+  box-shadow: none;
+  border-color: $primary;
+}
+
+
+.text-gray-600 {
+  color: #5c5c5c;
+}
+
+.text-marron-400 {
+  color: #E8E4E0;
+}
+
+.text-marron-500 {
+  color: #BEB2A6;
+}
+
+.text-marron-700 {
+  color: #968677;
+}
+
+.text-red-500 {
+  color: red  ;
+}
+
+.bg-marron-400 {
+  background-color: #E8E4E0;
+}
+
+.bg-marron-500 {
+  background-color: #BEB2A6;
+}
+
+.bg-gray-300 {
+  background-color: #f5f4f4;
+}
+
+.fs-12px {
+  font-size: 12px;
+}
+
+.fs-14px {
+  font-size: 14px;
+}
+
+.fs-16px {
+  font-size: 16px;
+}
+
+.fs-20px {
+  font-size: 20px;
+}
+
+.separator {
+  background-color: #dbdbdb;
+  height: 0.1125rem;
+  margin: 0 auto 1.38rem auto;
+}

@@ -1,0 +1,6 @@
+ <div class="loading-indicator" *ngIf="loading">
+  <p-progressSpinner [style]="{width: '130px', height: '130px'}" strokeWidth="4"
+    animationDuration="1s"></p-progressSpinner>
+</div> 
+<p-toast position="top-center"></p-toast>
+<router-outlet></router-outlet>

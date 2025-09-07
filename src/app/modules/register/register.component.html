@@ -1,0 +1,38 @@
+<div class="container py-5">
+  <div class="row d-flex justify-content-center align-items-center">
+    <div class="col-md-4 col-sm-4 col-xs-4 common-box-container">
+      <div class="common-box-main">
+        <form (keydown.enter)="$event.preventDefault()" 
+              [formGroup]="loginForm" 
+              (ngSubmit)="onSubmit()" 
+              class="py-3 px-5"
+              autocomplete="on"
+              >
+          <p class="proximan-headline-heavy"> {{'signup.title' | translate}}</p>
+          <div class="form-group right-inner-addon pb-3">
+            <p class="proximan-body-light" for="email">{{'login.email' | translate}}</p>
+            <span class="material-symbols-outlined">{{'icon.mail' | translate}}</span>
+            <input type="text" 
+                    pInputText 
+                    formControlName="email"
+                    placeholder="Ingresar correo" 
+                    id="email" />
+          </div>
+          <div class="form-group pb-3">
+            <p class="proximan-body-light" for="password">{{'login.password' | translate}}</p>
+            <p-password formControlName="password" 
+                        placeholder="Ingresar contraseña"
+                        id="password" [toggleMask]="true"
+                        [feedback]="false" 
+                        styleClass="p-password p-component p-inputwrapper p-input-icon-right"></p-password>
+          </div>
+         <button type="submit" class="btn btn-primary my-3" [class.disabled]="!loginForm.valid">  {{'signup.register' | translate}} </button>
+          <div class="common-box-end py-2">
+            <span class="proximan-body-light">{{'signup.haveCount' | translate}} </span>
+            <a class="proximan-body-heavy" [routerLink]="['/login']">{{'signup.start' | translate}}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

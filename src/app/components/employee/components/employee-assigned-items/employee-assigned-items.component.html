@@ -1,0 +1,103 @@
+<!--<p-toast position="top-center"></p-toast>-->
+<p-toast position="top-center"></p-toast>
+<form [formGroup]="form" (ngSubmit)="onSave()"  [ngClass]="{'p-9': type}">
+    <h2 *ngIf="type" class="pb-3">{{'Cambiar contraseña' | uppercase}}</h2>
+
+    <div class="col-12 form-group fs-14px"  style="display: none;">
+        <label for="restart" class="mt-2 mb-2">Restart <span style="color:red">*</span></label>
+        <input 
+            id="restart"
+            pInputText 
+            class="form-control fs-14px py-2" 
+            formControlName="restart"
+            readonly
+            [placeholder]="'Nombre de usaurio'"
+            
+          >
+    </div>
+
+        <div class="col-12 form-group fs-14px"  style="display: none;">
+            <label for="idusuario" class="mt-2 mb-2">Nombre de usuario <span style="color:red">*</span></label>
+            <input 
+                id="idusuario"
+                pInputText 
+                class="form-control fs-14px py-2" 
+                formControlName="idusuario"
+                readonly
+                [placeholder]="'Nombre de usaurio'"
+                
+              >
+        </div>
+
+        <div class="col-12 form-group fs-14px"  style="display: none;">
+            <label for="rol" class="mt-2 mb-2">Rol de usuario <span style="color:red">*</span></label>
+            <select id="rol" class="form-control fs-14px py-2" formControlName="rol">
+                <option value="administrador">Administrador</option>
+                <option value="encargado">Encargado</option>
+                <option value="operador">Operador</option>
+            </select>
+        </div>
+
+        <div class="col-3 form-group fs-14px">
+            <label for="actPassword" class="mt-2 mb-2">Contraseña actual <span style="color:red">*</span></label>
+              <p-password  formControlName="actPassword" 
+              placeholder="Ingresar contraseña"
+              id="actPassword" [toggleMask]="true"
+              [feedback]="false" 
+              styleClass="p-password p-component p-inputwrapper p-input-icon-right"></p-password>
+
+              <div class="m-0 p-0" *ngIf="form.get('actPassword')?.hasError('required') && form.get('actPassword')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+            <div *ngIf="form.get('actPassword')?.hasError('maxlength') && form.get('actPassword')?.touched">
+                <p class="text-red-500">No debe superar los 20 caracteres.</p>
+            </div>
+            <div *ngIf="form.get('actPassword')?.hasError('passwordMismatchActual') && form.get('actPassword')?.touched">
+                <p class="text-red-500">La contraseña actual no es correcta</p>
+            </div>
+        </div>
+
+
+        <div class="col-3 form-group fs-14px">
+            <label for="password" class="mt-2 mb-2">Password <span style="color:red">*</span></label>
+              <p-password  formControlName="password" 
+              placeholder="Ingresar contraseña"
+              id="password" [toggleMask]="true"
+              [feedback]="false" 
+              styleClass="p-password p-component p-inputwrapper p-input-icon-right"></p-password>
+
+              <div class="m-0 p-0" *ngIf="form.get('password')?.hasError('required') && form.get('password')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+            <div *ngIf="form.get('password')?.hasError('maxlength') && form.get('password')?.touched">
+                <p class="text-red-500">No debe superar los 20 caracteres.</p>
+            </div>
+            <div *ngIf="form.get('password')?.hasError('invalidPassword') && form.get('password')?.touched">
+                <p class="text-red-500">La contraseña debe tener al menos 8 caracteres, incluyendo al menos una letra mayúscula, una letra minúscula , un número y un simbolo.</p>
+              </div>
+        </div>
+
+        <div class="col-3 form-group fs-14px">
+            <label for="passwordC" class="mt-2 mb-2">Confirmar password <span style="color:red">*</span></label>
+
+              <p-password  formControlName="passwordC" 
+              placeholder="Confirmar contraseña"
+              id="passwordC" [toggleMask]="true"
+              [feedback]="false" 
+              styleClass="p-password p-component p-inputwrapper p-input-icon-right"></p-password>
+              
+              <div class="m-0 p-0" *ngIf="form.get('passwordC')?.hasError('required') && form.get('passwordC')?.touched">
+                <span class="fs-12px text-red-500">El campo es requerido</span>
+            </div>
+            <div *ngIf="form.get('passwordC')?.hasError('passwordMismatch') && form.get('passwordC')?.touched">
+                <p class="text-red-500">Las contraseñas no coinciden.</p>
+              </div>
+        </div>
+    
+    
+    <span style="color:red">*Campos obligatorios</span>
+      <div class="w-100 d-flex ">
+        <button type="submit" class="btn btn-primary mt-4"> Guardar </button>
+
+    </div>
+    </form>

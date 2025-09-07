@@ -1,0 +1,21 @@
+@import "oreillyAutoVariables.scss";
+
+$min-contrast-ratio:   3.125 !default;
+// scss-docs-end theme-color-variables
+// scss-docs-end color-variables
+@import "~node_modules/bootstrap/scss/bootstrap";
+/* You can add global styles to this file, and also import other style files */
+//@import "~bootstrap/dist/css/bootstrap.css";
+//@import "~bootstrap-icons/font/bootstrap-icons.css";
+/*Bootstrap new colors style*/
+
+.btn-secondary {
+    background-color: $gray-100;
+    color: $gray-900;
+    border: 1px solid transparent;
+}
+
+.btn-secondary:hover {
+    background-color: $gray-600;
+    color: $gray-900;
+}

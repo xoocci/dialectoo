@@ -1,0 +1,46 @@
+.sidebar-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 99vh;
+    background-color: white;
+    width: 210px; 
+}
+
+.w-5 {
+    width: 5rem;
+}
+
+.h-5 {
+    height: 5rem;
+}
+
+.h-1 {
+    height: 0.1rem;
+}
+
+.z-menu .p-menubar {
+    border: unset;
+    background: none;
+    font-size: 14px;
+    padding: 0px 1rem;
+    color: unset;
+
+    .p-menubar-root-list {
+        display: block!important;
+        .active{
+            background-color: var(--bs-primary) !important;
+            color: white!important;
+            .p-menuitem-link{
+                color: unset;
+                span{
+                    color: unset;
+                }
+            }
+
+            p-menubarsub{
+                color: #646464;    
+            }
+        }
+    }
+}
